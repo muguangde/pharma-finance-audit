@@ -1,0 +1,166 @@
+{
+  "timestamp": "2026-02-24T07:52:27.885903",
+  "evaluation_mode": "quick",
+  "test_cases": {
+    "retrieval": [
+      {
+        "question": "预算偏差超过10%需要怎么处理?",
+        "expected_doc": "预算管理制度",
+        "doc_found": false,
+        "content_found": false,
+        "score": 0,
+        "passed": false,
+        "category": "预算分析",
+        "search_result_preview": "检索过程中发生错误，请联系管理员或确认知识库已完成初始化。"
+      },
+      {
+        "question": "差旅费住宿标准是多少?",
+        "expected_doc": "费用报销管理制度",
+        "doc_found": false,
+        "content_found": false,
+        "score": 0,
+        "passed": false,
+        "category": "费用检查",
+        "search_result_preview": "检索过程中发生错误，请联系管理员或确认知识库已完成初始化。"
+      },
+      {
+        "question": "材料损耗率标准是多少?",
+        "expected_doc": "成本核算管理制度",
+        "doc_found": false,
+        "content_found": false,
+        "score": 0,
+        "passed": false,
+        "category": "成本分析",
+        "search_result_preview": "检索过程中发生错误，请联系管理员或确认知识库已完成初始化。"
+      },
+      {
+        "question": "50万元支出需要谁审批?",
+        "expected_doc": "财务审批权限制度",
+        "doc_found": false,
+        "content_found": false,
+        "score": 0,
+        "passed": false,
+        "category": "合规验证",
+        "search_result_preview": "检索过程中发生错误，请联系管理员或确认知识库已完成初始化。"
+      }
+    ],
+    "compliance": [
+      {
+        "check_type": "budget_deviation",
+        "description": "预算偏差3% - 应为正常",
+        "expected_result": "pass",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "预算分析",
+        "check_output": "📊 预算偏差分析报告\n==================================================\n部门: 行政部\n科目: 办公费用\n预算金额: ¥100,000.00\n实际金额: ¥103,000.00\n偏差率: +3.00%\n风险等级: 🟢 正常\n建议: 预算执行情况良好\n📈 超支金额: ¥3,000.00"
+      },
+      {
+        "check_type": "budget_deviation",
+        "description": "预算偏差4% - 应为正常",
+        "expected_result": "pass",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "预算分析",
+        "check_output": "📊 预算偏差分析报告\n==================================================\n部门: 研发部\n科目: 研发材料\n预算金额: ¥50,000.00\n实际金额: ¥52,000.00\n偏差率: +4.00%\n风险等级: 🟢 正常\n建议: 预算执行情况良好\n📈 超支金额: ¥2,000.00"
+      },
+      {
+        "check_type": "expense_anomaly",
+        "description": "费用金额正常，同比变化11%",
+        "expected_result": "pass",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "费用检查",
+        "check_output": "🔍 费用异常检测报告\n==================================================\n费用类型: 办公用品\n期间: 2024Q3\n当前金额: ¥5,000.00\n历史均值: ¥4,500.00\n同比变化: +11.11%\n\n✅ 未发现明显异常"
+      },
+      {
+        "check_type": "compliance_verify",
+        "description": "合规报销单 - 有审批人、日期、附件",
+        "expected_result": "pass",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "合规验证",
+        "check_output": "📋 财务合规性验证报告\n==================================================\n文档类型: 费用报销单\n金额: ¥5,000.00\n\n合规检查项目:\n  ✅ 审批人: 张经理\n  ✅ 业务日期: 2024-09-15\n  ✅ 附件数量: 1\n\n统计: ✅ 3项通过 | ⚠️ 0项警告 | ❌ 0项不通过\n\n🟢 合规性检查通过"
+      },
+      {
+        "check_type": "budget_deviation",
+        "description": "预算偏差18% - 应为警告级别",
+        "expected_result": "warning",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "预算分析",
+        "check_output": "📊 预算偏差分析报告\n==================================================\n部门: 市场部\n科目: 市场推广费\n预算金额: ¥100,000.00\n实际金额: ¥118,000.00\n偏差率: +18.00%\n风险等级: 🟠 警告\n建议: 需要提交预算偏差说明\n📈 超支金额: ¥18,000.00"
+      },
+      {
+        "check_type": "budget_deviation",
+        "description": "预算偏差30% - 应为严重级别",
+        "expected_result": "fail",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "预算分析",
+        "check_output": "📊 预算偏差分析报告\n==================================================\n部门: 研发部\n科目: 研发设备\n预算金额: ¥200,000.00\n实际金额: ¥260,000.00\n偏差率: +30.00%\n风险等级: 🔴 严重\n建议: 需要立即整改并提交专项报告\n📈 超支金额: ¥60,000.00"
+      },
+      {
+        "check_type": "expense_anomaly",
+        "description": "单笔80万业务招待费 - 严重异常",
+        "expected_result": "fail",
+        "actual_result": "不符合预期",
+        "score": 50,
+        "passed": false,
+        "category": "费用检查",
+        "check_output": "🔍 费用异常检测报告\n==================================================\n费用类型: 业务招待费\n期间: 2024Q3\n当前金额: ¥800,000.00\n历史均值: ¥100,000.00\n同比变化: +700.00%\n\n⚠️ 发现异常:\n  1. 单笔金额超过50.0万元阈值\n  2. 同比变化超过50%，需关注原因\n\n建议: 需要进一步核实费用明细和审批流程"
+      },
+      {
+        "check_type": "expense_anomaly",
+        "description": "会议费同比上涨200% - 异常警告",
+        "expected_result": "warning",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "费用检查",
+        "check_output": "🔍 费用异常检测报告\n==================================================\n费用类型: 会议费\n期间: 2024Q3\n当前金额: ¥600,000.00\n历史均值: ¥200,000.00\n同比变化: +200.00%\n\n⚠️ 发现异常:\n  1. 单笔金额超过50.0万元阈值\n  2. 同比变化超过50%，需关注原因\n\n建议: 需要进一步核实费用明细和审批流程"
+      },
+      {
+        "check_type": "compliance_verify",
+        "description": "缺少审批人签字 - 不合规",
+        "expected_result": "fail",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "合规验证",
+        "check_output": "📋 财务合规性验证报告\n==================================================\n文档类型: 付款申请\n金额: ¥150,000.00\n\n合规检查项目:\n  ❌ 缺少审批人签字\n  ✅ 业务日期: 2024-09-15\n  ⚠️ 缺少附件材料\n  ⚠️ 大额支出，需核实审批权限\n\n统计: ✅ 1项通过 | ⚠️ 2项警告 | ❌ 1项不通过\n\n🔴 存在合规问题，需要整改后重新提交"
+      },
+      {
+        "check_type": "compliance_verify",
+        "description": "60万大额支出缺少日期且需总经理审批",
+        "expected_result": "fail",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "合规验证",
+        "check_output": "📋 财务合规性验证报告\n==================================================\n文档类型: 报销单\n金额: ¥600,000.00\n\n合规检查项目:\n  ✅ 审批人: 李主管\n  ❌ 缺少业务日期\n  ✅ 附件数量: 1\n  ⚠️ 大额支出，需核实审批权限\n\n统计: ✅ 2项通过 | ⚠️ 1项警告 | ❌ 1项不通过\n\n🔴 存在合规问题，需要整改后重新提交"
+      },
+      {
+        "check_type": "compliance_verify",
+        "description": "50万支出需总经理审批 - 警告",
+        "expected_result": "warning",
+        "actual_result": "符合预期",
+        "score": 100,
+        "passed": true,
+        "category": "合规验证",
+        "check_output": "📋 财务合规性验证报告\n==================================================\n文档类型: 合同付款\n金额: ¥500,000.00\n\n合规检查项目:\n  ✅ 审批人: 王经理\n  ✅ 业务日期: 2024-09-01\n  ⚠️ 缺少附件材料\n  ⚠️ 大额支出，需核实审批权限\n\n统计: ✅ 2项通过 | ⚠️ 2项警告 | ❌ 0项不通过\n\n🟡 基本合规，但有注意事项需要关注"
+      }
+    ],
+    "llm": []
+  },
+  "metrics": {
+    "retrieval_accuracy": 0.0,
+    "compliance_accuracy": 95.5,
+    "overall_score": 47.7
+  }
+}
